@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Tracking Terminal | Swiftora Xpress</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6ad442e632ddb534ca1829fe/default';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
+
+    <style>
+        :root {
+            --bg-main: #050811;
+            --bg-surface: #0E1322;
+            --bg-card: #161C2E;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-accent: rgba(0, 240, 255, 0.3);
+            
+            --brand-primary: #00F0FF;
+            --brand-secondary: #3B82F6;
+            --brand-gradient: linear-gradient(135deg, #00F0FF 0%, #3B82F6 100%);
+            
+            --text-heading: #FFFFFF;
+            --text-body: #94A3B8;
+            --text-muted: #64748B;
+            
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            
+            --shadow-glow: 0 0 30px rgba(0, 240, 255, 0.15);
+            --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+        }
+
+        [data-theme="light"] {
+            --bg-main: #F1F5F9;
+            --bg-surface: #FFFFFF;
+            --bg-card: #E2E8F0;
+            --border-subtle: rgba(0, 0, 0, 0.08);
+            --border-accent: rgba(59, 130, 246, 0.3);
+            
+            --text-heading: #0F172A;
+            --text-body: #334155;
+            --text-muted: #64748B;
+            
+            --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Syne', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-body);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(14, 19, 34, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .header-logo-img {
+            height: 38px;
+            width: auto;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-back {
+            background: var(--bg-card);
+            color: var(--text-heading);
+            border: 1px solid var(--border-subtle);
+            padding: 8px 18px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto 0 auto;
+            padding: 0 4%;
+        }
+
+        .tracking-header-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tracking-header-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: var(--brand-gradient);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .status-badge.hold {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: var(--danger);
+        }
+
+        .status-badge.transit {
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            color: var(--brand-primary);
+        }
+
+        .status-badge.cleared {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: var(--success);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .pulse-red { background: var(--danger); box-shadow: 0 0 10px var(--danger); animation: pulseAnim 1.5s infinite; }
+        .pulse-blue { background: var(--brand-primary); box-shadow: 0 0 10px var(--brand-primary); animation: pulseAnim 1.5s infinite; }
+        .pulse-green { background: var(--success); box-shadow: 0 0 10px var(--success); }
+
+        @keyframes pulseAnim {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 30px;
+        }
+
+        .card h3 {
+            color: var(--text-heading);
+            font-size: 1.25rem;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 i { color: var(--brand-primary); }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .info-group label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .info-group span {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-heading);
+            word-break: break-word;
+        }
+
+        /* Dynamic Timeline System */
+        .timeline-container {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            bottom: 25px;
+            left: 31px;
+            width: 2px;
+            background: var(--border-subtle);
+        }
+
+        .timeline-step {
+            position: relative;
+            display: flex;
+            gap: 20px;
+            padding-bottom: 28px;
+        }
+
+        .timeline-step:last-child { padding-bottom: 0; }
+
+        .node-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .timeline-step.completed .node-icon {
+            background: var(--success);
+            border-color: var(--success);
+            color: #000;
+        }
+
+        .timeline-step.active-transit .node-icon {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+            animation: pulseAnim 1.2s infinite;
+        }
+
+        .timeline-step.active-hold .node-icon {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #FFF;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+            animation: pulseAnim 1.2s infinite;
+        }
+
+        .node-details h4 {
+            font-size: 0.95rem;
+            color: var(--text-heading);
+            font-weight: 700;
+        }
+
+        .node-details p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .tag-status {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 6px;
+        }
+
+        .tag-completed { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .tag-transit { background: rgba(0, 240, 255, 0.15); color: var(--brand-primary); }
+        .tag-hold { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+        /* Receipt Invoice Box */
+        .receipt-card {
+            background: var(--bg-card);
+            border: 1px dashed var(--border-accent);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .receipt-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-subtle);
+            font-size: 0.9rem;
+        }
+
+        .receipt-line.total {
+            border-bottom: none;
+            padding-top: 14px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-heading);
+        }
+
+        .btn-download-pdf {
+            width: 100%;
+            margin-top: 16px;
+            background: var(--brand-gradient);
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-download-pdf:hover {
+            opacity: 0.9;
+        }
+
+        .customs-alert-card {
+            background: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-top: 20px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .customs-alert-card.paid {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .alert-icon-wrap {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .customs-alert-card.paid .alert-icon-wrap {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .fee-tag { color: var(--danger); font-weight: 800; font-size: 1.1rem; }
+
+        /* Floating Gmail Contact Widget */
+        .floating-gmail-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #EA4335;
+            color: #FFF;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .floating-gmail-btn:hover {
+            transform: scale(1.08);
+        }
+
+        @media(max-width: 900px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="swiftoralogo.png" alt="Swiftora Xpress Logo" class="header-logo-img">
+        </a>
+        
+        <div class="nav-actions">
+            <div id="google_translate_element"></div>
+            <a href="index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Return</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tracking-header-card">
+            <div class="status-badge" id="statusBadge">
+                <span class="pulse-dot pulse-blue"></span> Syncing Live...
+            </div>
+            <h1 style="color: var(--text-heading); font-size: 2rem; margin-bottom: 6px;">
+                RECEIVER VALID ID: <span id="displayTrackingId" style="color: var(--brand-primary);">--</span>
+            </h1>
+            <p style="color: var(--text-muted); font-size: 0.9rem;" id="carrierInfo">
+                Consignment Gateway Status
+            </p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-route"></i> Live</h3>
+                    
+                    <div class="timeline-container" id="timeline"></div>
+
+                    <div class="customs-alert-card" id="customsAlert" style="display:none;">
+                        <div class="alert-icon-wrap" id="alertIcon">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="alert-body">
+                            <h4 id="alertHeading" style="color:var(--danger); font-size:1.05rem; margin-bottom:6px;">Customs Inspection Hold</h4>
+                            <p id="alertBodyText" style="font-size:0.88rem;">An outstanding clearance fee of <span class="fee-tag" id="customsFeeAmount">$0.00</span> is required to pass airport clearance and release package for door delivery.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fa-solid fa-box"></i> Consignment Details</h3>
+                    <div class="info-grid">
+                        <div class="info-group">
+                            <label>Item Description</label>
+                            <span id="pkgDesc">--</span>
+                        </div>
+                        <div class="info-group">
+                            <label>Freight Mass</label>
+                            <span id="pkgWeight">--</span>
+                        </div>
+                        <div class="info-group">
+                            <label>Dispatch Date</label>
+                            <span id="dispatchDate">--</span>
+                        </div>
+                        <div class="info-group">
+                            <label>Estimated Arrival (ETA)</label>
+                            <span id="etaDate">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-plane-departure"></i> Origin & Senders Details</h3>
+                    <div class="info-grid" style="margin-bottom: 24px;">
+                        <div class="info-group">
+                            <label>Senders Full Name</label>
+                            <span id="sName">--</span>
+                        </div>
+                        <div class="info-group">
+                            <label>Senders Full House Address</label>
+                            <span id="sAddr">--</span>
+                        </div>
+                        <div class="info-group">
+                            <label>Senders Current Location</label>
+                            <span id="sLoc">--</span>
+                        </div>
+                        <div class="info-group">
+                            <label>Passport ID</label>
+                            <span id="sPassport">--</span>
+                        </div>
+                        <div class="info-group">
+                            <label>Sender Document ID </label>
+                            <span id="sSSN">--</span>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 30px;"><i class="fa-solid fa-plane-arrival"></i> Consignee / Receiver Records</h3>
+                    <div class="info-grid">
+                        <div class="info-group">
+                            <label>Receiver Name</label>
+                            <span id="rName">--</span>
+                        </div>
+                        <div class="info-group">
+                            <label>Destination Country / State</label>
+                            <span id="rCountryState">--</span>
+                        </div>
+                        <div class="info-group">
+                            <label>Delivery House Address</label>
+                            <span id="rAddr">--</span>
+                        </div>
+                        <div class="info-group">
+                            <label>Receiver Email</label>
+                            <span id="rEmail">--</span>
+                        </div>
+                        <div class="info-group">
+                            <label>Direct Contact</label>
+                            <span id="rPhone">--</span>
+                        </div>
+                        <div class="info-group">
+                            <label>Social Phone</label>
+                            <span id="rSocialPhone">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fa-solid fa-file-invoice-dollar"></i> Freight & Customs Receipt</h3>
+                    <div class="receipt-card">
+                        <div style="text-align: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle);">
+                            <h4 style="color:var(--brand-primary); font-size:1.1rem;">SWIFTORA XPRESS LOGISTICS</h4>
+                            <p style="font-size:0.75rem; color:var(--text-muted);">Waybill Clearance Invoice Statement</p>
+                        </div>
+                        <div class="receipt-line">
+                            <span>Declared Package Value</span>
+                            <span id="rcptValue">$0.00</span>
+                        </div>
+                        <div class="receipt-line">
+                            <span>Base Freight Fee</span>
+                            <span>Included</span>
+                        </div>
+                        <div class="receipt-line">
+                            <span>CUSTOM CLEARANCE FEE</span>
+                            <span id="rcptCustomsFee">$0.00</span>
+                        </div>
+                        <div class="receipt-line total">
+                            <span>Total Package Cost <p><font color="green">FULLY PAID</font></p></span>
+                            <span id="rcptTotalCost" style="color:var(--brand-primary);">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-download-pdf" id="downloadPdfBtn">
+                        <i class="fa-solid fa-file-pdf"></i> Download Official Receipt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="mailto:support@swiftoraxpress.com" class="floating-gmail-btn" title="Contact Us via Email">
+        <i class="fa-solid fa-envelope"></i>
+    </a>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+ <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBMn0Gf5Eyyy1CHF2zloLGL2kh0zsQ83vo",
+        authDomain: "swiftora-1fe3d.firebaseapp.com",
+        projectId: "swiftora-1fe3d",
+        storageBucket: "swiftora-1fe3d.firebasestorage.app",
+        messagingSenderId: "93504371995",
+        appId: "1:93504371995:web:84665487d19c67bdea27be"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let liveShipmentData = null;
+    let currentTrackingId = "";
+
+    window.addEventListener('DOMContentLoaded', async () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        currentTrackingId = urlParams.get('id');
+        const displayIdEl = document.getElementById('displayTrackingId');
+
+        if (!currentTrackingId) {
+            displayIdEl.innerText = "NO-TRACKING-ID";
+            return;
+        }
+
+        displayIdEl.innerText = currentTrackingId;
+
+        try {
+            const docRef = doc(db, "shipments", currentTrackingId);
+            const docSnap = await getDoc(docRef);
+
+            if (docSnap.exists()) {
+                liveShipmentData = docSnap.data();
+                populateDetails(liveShipmentData);
+                calculateAndRenderTimeline(liveShipmentData);
+            } else {
+                displayIdEl.innerText = `${currentTrackingId} (Not Found)`;
+            }
+        } catch (err) {
+            console.error("Firestore error:", err);
+        }
+    });
+
+    function populateDetails(data) {
+        if (data.deliveryCompanyName) {
+            document.getElementById('carrierInfo').innerText = `${data.deliveryCompanyName} | ${data.deliveryCompanyAddress || ''} | ${data.deliveryCompanyPhone || ''}`;
+        }
+
+        document.getElementById('sName').innerText = data.senderFullName || "--";
+        document.getElementById('sAddr').innerText = data.senderAddress || "--";
+        document.getElementById('sLoc').innerText = data.senderCurrentLocation || "--";
+        document.getElementById('sPassport').innerText = data.senderPassportId || "--";
+        document.getElementById('sSSN').innerText = data.senderSSN || "N/A";
+
+        document.getElementById('rName').innerText = data.receiverFullName || "--";
+        document.getElementById('rCountryState').innerText = `${data.countryOfDestination || '--'} (${data.receiverState || '--'})`;
+        document.getElementById('rAddr').innerText = data.receiverHouseAddress || "--";
+        document.getElementById('rEmail').innerText = data.receiverEmail || "--";
+        document.getElementById('rPhone').innerText = data.receiverPhone || "--";
+        document.getElementById('rSocialPhone').innerText = data.receiverSocialPhone || "--";
+
+        document.getElementById('pkgDesc').innerText = data.packageName || "--";
+        document.getElementById('pkgWeight').innerText = data.packageWeight || "--";
+        document.getElementById('dispatchDate').innerText = data.dateOfSent ? new Date(data.dateOfSent).toLocaleString() : "--";
+        document.getElementById('etaDate').innerText = data.dateToBeReceived ? new Date(data.dateToBeReceived).toLocaleString() : "--";
+
+        document.getElementById('rcptValue').innerText = data.totalCostOfPackage || "$0.00";
+        document.getElementById('rcptCustomsFee').innerText = data.customClearanceFee || "$0.00";
+        document.getElementById('rcptTotalCost').innerText = data.totalCostOfPackage || "$0.00";
+    }
+
+    function calculateAndRenderTimeline(data) {
+        const sendTime = data.dateOfSent ? new Date(data.dateOfSent).getTime() : Date.now();
+        const now = Date.now();
+        const elapsedMinutes = Math.floor((now - sendTime) / (1000 * 60));
+
+        const isCustomHold = data.customHold === true || data.customHold === "true";
+        const isCustomPaid = data.customPaid === true || data.customPaid === "true"; // Parse customPaid boolean
+        const arrivedDestination = data.arrivedAtDestination === true || data.arrivedAtDestination === "true";
+        const customsFee = data.customClearanceFee || "$0.00";
+
+        const pipeline = [
+            { name: "Picked by Courier", delay: 0, icon: "fa-box" },
+            { name: "Picked & Ready for Shipping", delay: 10, icon: "fa-dolly" },
+            { name: "Package Left Country of Origin", delay: 30, icon: "fa-plane-departure" },
+            { name: `In Flight Transit to ${data.countryOfDestination || 'Destination'} ✈️`, delay: 120, icon: "fa-plane" },
+            { name: `Arrived at Country of Destination (${data.countryOfDestination || 'Hub'})`, delay: 1440, forceTrigger: arrivedDestination, icon: "fa-plane-arrival" },
+            { name: isCustomPaid ? "Customs Clearance Paid" : "Customs Hold Inspection", delay: 1500, forceTrigger: isCustomHold || isCustomPaid, icon: isCustomPaid ? "fa-circle-check" : "fa-shield-cat" },
+            { name: isCustomPaid ? `Dispatched for Delivery to ${data.receiverHouseAddress || 'Receiver Address'}` : "Customs Clearance Fee Active", delay: 1520, forceTrigger: isCustomHold || isCustomPaid, icon: isCustomPaid ? "fa-truck-fast" : "fa-triangle-exclamation" }
+        ];
+
+        const container = document.getElementById('timeline');
+        const statusBadge = document.getElementById('statusBadge');
+        const customsAlertCard = document.getElementById('customsAlert');
+        const alertIcon = document.getElementById('alertIcon');
+        const alertHeading = document.getElementById('alertHeading');
+        const alertBodyText = document.getElementById('alertBodyText');
+
+        container.innerHTML = "";
+
+        let currentActiveIndex = 0;
+
+        pipeline.forEach((step, idx) => {
+            if (step.forceTrigger || elapsedMinutes >= step.delay) {
+                currentActiveIndex = idx;
+            }
+        });
+
+        pipeline.forEach((step, idx) => {
+            const stepEl = document.createElement('div');
+            const isCompleted = idx < currentActiveIndex;
+            const isActive = idx === currentActiveIndex;
+            const isHoldStep = (step.name.includes("Customs Hold") || step.name.includes("Clearance Fee")) && isCustomHold && !isCustomPaid;
+
+            let stateClass = "";
+            let tagMarkup = "";
+
+            if (isCompleted || (isCustomPaid && idx <= currentActiveIndex)) {
+                stateClass = "completed";
+                tagMarkup = `<span class="tag-status tag-completed">Completed</span>`;
+            } else if (isActive) {
+                if (isHoldStep) {
+                    stateClass = "active-hold";
+                    tagMarkup = `<span class="tag-status tag-hold">Hold Active - Action Required</span>`;
+                } else {
+                    stateClass = "active-transit";
+                    tagMarkup = `<span class="tag-status tag-transit">In Progress ✈️</span>`;
+                }
+            } else {
+                tagMarkup = `<span class="tag-status" style="background:var(--bg-card); color:var(--text-muted);">Pending</span>`;
+            }
+
+            stepEl.className = `timeline-step ${stateClass}`;
+            stepEl.innerHTML = `
+                <div class="node-icon">
+                    <i class="fa-solid ${(isCompleted || isCustomPaid) ? 'fa-check' : (isActive && isHoldStep ? 'fa-triangle-exclamation' : step.icon)}"></i>
+                </div>
+                <div class="node-details">
+                    <h4>${step.name}</h4>
+                    <p>${isActive ? 'Active Real-Time Waypoint Status' : (isCompleted ? 'Passed Telemetry Point' : 'Awaiting Aircraft Vector')}</p>
+                    ${tagMarkup}
+                </div>
+            `;
+            container.appendChild(stepEl);
+        });
+
+        // UPDATE STATUS BADGE & ALERT CARD LOGIC
+        if (isCustomPaid) {
+            statusBadge.className = "status-badge cleared";
+            statusBadge.innerHTML = `<span class="pulse-dot pulse-green"></span> custom clearance paid, delivery to receiver house address`;
+
+            customsAlertCard.style.display = 'flex';
+            customsAlertCard.className = 'customs-alert-card paid';
+            alertIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+            alertHeading.style.color = 'var(--success)';
+            alertHeading.innerText = 'Customs Clearance Paid';
+            alertBodyText.innerHTML = `Customs clearance fee has been fully verified. Your consignment is released and currently on route for direct delivery to: <strong>${data.receiverHouseAddress || 'Receiver House Address'}</strong>.`;
+        } else if (isCustomHold && currentActiveIndex >= 5) {
+            statusBadge.className = "status-badge hold";
+            statusBadge.innerHTML = `<span class="pulse-dot pulse-red"></span> Action Required: Customs Clearance Pending`;
+
+            customsAlertCard.style.display = 'flex';
+            customsAlertCard.className = 'customs-alert-card';
+            alertIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+            alertHeading.style.color = 'var(--danger)';
+            alertHeading.innerText = 'Customs Inspection Hold';
+            alertBodyText.innerHTML = `An outstanding clearance fee of <span class="fee-tag" id="customsFeeAmount">${customsFee}</span> is required to pass airport clearance and release package for door delivery.`;
+        } else {
+            statusBadge.className = "status-badge transit";
+            statusBadge.innerHTML = `<span class="pulse-dot pulse-blue"></span> Active Flight Transit In Progress`;
+            customsAlertCard.style.display = 'none';
+        }
+    }
+
+    // Bold Grid Pattern Window Generator
+    document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+        if (!liveShipmentData) {
+            alert("Shipment details are still loading. Please wait a moment.");
+            return;
+        }
+
+        const d = liveShipmentData;
+        const receiptWindow = window.open('', '_blank', 'width=950,height=1000,scrollbars=yes');
+
+        const receiptHTML = `
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <title>OFFICIAL VALID RECEIPT - ${currentTrackingId}</title>
+                <link rel="preconnect" href="https://fonts.googleapis.com">
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet">
+                <style>
+                    * { box-sizing: border-box; margin: 0; padding: 0; }
+                    body {
+                        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+                        background-color: #0f172a;
+                        color: #0f172a;
+                        padding: 40px 20px;
+                        line-height: 1.4;
+                    }
+                    .action-bar {
+                        max-width: 900px;
+                        margin: 0 auto 20px auto;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                    }
+                    .btn-print {
+                        background: #2563eb;
+                        color: #ffffff;
+                        border: none;
+                        padding: 14px 32px;
+                        font-size: 16px;
+                        font-weight: 800;
+                        text-transform: uppercase;
+                        letter-spacing: 1px;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+                    }
+                    .btn-print:hover { background: #1d4ed8; }
+
+                    /* MAIN GRID CONTAINER */
+                    .receipt-card {
+                        background: #ffffff;
+                        max-width: 900px;
+                        margin: 0 auto;
+                        padding: 40px;
+                        border: 3px solid #0f172a;
+                        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+                        position: relative;
+                        overflow: hidden;
+                    }
+
+                    /* LARGE WATERMARK */
+                    .watermark {
+                        position: absolute;
+                        top: 35%;
+                        left: 5%;
+                        transform: rotate(-20deg);
+                        font-family: 'Oswald', sans-serif;
+                        font-size: 110px;
+                        font-weight: 700;
+                        color: rgba(16, 185, 129, 0.1);
+                        border: 12px dashed rgba(16, 185, 129, 0.15);
+                        padding: 10px 50px;
+                        text-transform: uppercase;
+                        letter-spacing: 10px;
+                        pointer-events: none;
+                        user-select: none;
+                    }
+
+                    /* GRID HEADER */
+                    .grid-header {
+                        display: grid;
+                        grid-template-columns: 2fr 1fr;
+                        border: 3px solid #0f172a;
+                        background: #f8fafc;
+                        margin-bottom: 25px;
+                    }
+                    .header-brand {
+                        padding: 20px;
+                        border-right: 3px solid #0f172a;
+                    }
+                    .header-brand h1 {
+                        font-family: 'Oswald', sans-serif;
+                        font-size: 34px;
+                        letter-spacing: 1.5px;
+                        color: #0f172a;
+                        line-height: 1;
+                        margin-bottom: 5px;
+                        text-transform: uppercase;
+                    }
+                    .header-brand p {
+                        font-size: 13px;
+                        font-weight: 800;
+                        color: #2563eb;
+                        text-transform: uppercase;
+                        letter-spacing: 1px;
+                    }
+                    .header-id {
+                        padding: 20px;
+                        background: #0f172a;
+                        color: #ffffff;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        align-items: flex-end;
+                    }
+                    .header-id span {
+                        font-size: 11px;
+                        text-transform: uppercase;
+                        letter-spacing: 1.5px;
+                        color: #94a3b8;
+                        font-weight: 800;
+                    }
+                    .header-id strong {
+                        font-family: 'Oswald', sans-serif;
+                        font-size: 22px;
+                        color: #38bdf8;
+                        letter-spacing: 1px;
+                    }
+
+                    /* SECTION TITLE BANNER */
+                    .banner-title {
+                        background: #0f172a;
+                        color: #ffffff;
+                        padding: 10px 16px;
+                        font-weight: 900;
+                        font-size: 14px;
+                        text-transform: uppercase;
+                        letter-spacing: 1px;
+                        margin-bottom: -3px;
+                    }
+
+                    /* GRID TILE LAYOUT */
+                    .grid-2col {
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        border: 3px solid #0f172a;
+                        margin-bottom: 25px;
+                    }
+                    .grid-4col {
+                        display: grid;
+                        grid-template-columns: repeat(4, 1fr);
+                        border: 3px solid #0f172a;
+                        margin-bottom: 25px;
+                    }
+                    .grid-cell {
+                        padding: 12px 16px;
+                        border-right: 2px solid #0f172a;
+                        border-bottom: 2px solid #0f172a;
+                        background: #ffffff;
+                    }
+                    .grid-cell:nth-child(even) {
+                        background: #f8fafc;
+                    }
+                    .grid-cell-full {
+                        grid-column: 1 / -1;
+                        padding: 12px 16px;
+                        border-bottom: 2px solid #0f172a;
+                        background: #ffffff;
+                    }
+
+                    /* LABELS AND BOLD VALUES */
+                    .g-label {
+                        font-size: 11px;
+                        font-weight: 800;
+                        text-transform: uppercase;
+                        color: #64748b;
+                        letter-spacing: 0.5px;
+                        display: block;
+                        margin-bottom: 4px;
+                    }
+                    .g-val {
+                        font-size: 15px;
+                        font-weight: 800;
+                        color: #0f172a;
+                        word-break: break-word;
+                    }
+                    .g-val-lg {
+                        font-size: 22px;
+                        font-weight: 900;
+                        color: #2563eb;
+                    }
+
+                    /* STAMP AND SIGNATURE ROW */
+                    .bottom-grid {
+                        display: grid;
+                        grid-template-columns: 1fr 1.5fr;
+                        gap: 20px;
+                        align-items: center;
+                        margin-top: 30px;
+                        border-top: 3px dashed #0f172a;
+                        padding-top: 25px;
+                    }
+
+                    /* BOLD CIRCULAR STAMP */
+                    .stamp-wrapper {
+                        display: flex;
+                        justify-content: center;
+                    }
+                    .bold-stamp {
+                        border: 5px solid #1e40af;
+                        width: 140px;
+                        height: 140px;
+                        border-radius: 50%;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        text-align: center;
+                        color: #1e40af;
+                        transform: rotate(-10deg);
+                        padding: 8px;
+                        background: rgba(239, 246, 255, 0.5);
+                    }
+                    .stamp-top { font-size: 10px; font-weight: 900; letter-spacing: 1px; }
+                    .stamp-mid {
+                        font-size: 11px;
+                        font-weight: 900;
+                        text-transform: uppercase;
+                        border-top: 2px solid #1e40af;
+                        border-bottom: 2px solid #1e40af;
+                        padding: 3px 0;
+                        margin: 4px 0;
+                        width: 100%;
+                    }
+                    .stamp-bot { font-size: 8px; font-weight: 800; }
+
+                    /* SIGNATURE BOX */
+                    .sig-container {
+                        text-align: right;
+                    }
+                    .sig-font {
+                        font-family: 'Great Vibes', cursive;
+                        font-size: 42px;
+                        font-weight: 700;
+                        color: #0f172a;
+                        line-height: 0.9;
+                    }
+                    .sig-line {
+                        border-top: 3px solid #0f172a;
+                        display: inline-block;
+                        width: 220px;
+                        padding-top: 6px;
+                        font-size: 13px;
+                        font-weight: 900;
+                        text-transform: uppercase;
+                        color: #0f172a;
+                    }
+                    .sig-sub {
+                        font-size: 10px;
+                        font-weight: 700;
+                        color: #64748b;
+                        margin-top: 2px;
+                    }
+
+                    .footer-notice {
+                        text-align: center;
+                        margin-top: 30px;
+                        font-size: 11px;
+                        font-weight: 800;
+                        color: #64748b;
+                        text-transform: uppercase;
+                        letter-spacing: 1px;
+                    }
+
+                    @media print {
+                        .action-bar { display: none; }
+                        body { background: #ffffff; padding: 0; }
+                        .receipt-card { border: 3px solid #0f172a; box-shadow: none; padding: 25px; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="action-bar">
+                    <span style="font-size: 14px; font-weight: 800; color: #ffffff; text-transform: uppercase;">VALID ID RECEIPT</span>
+                    <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+                </div>
+
+                <div class="receipt-card">
+                    <div class="watermark">FULLY PAID</div>
+
+                    <!-- HEADER GRID -->
+                    <div class="grid-header">
+                        <div class="header-brand">
+                            <h1>SWIFTORA LOGISTICS</h1>
+                            <p>Official Freight Consignment VALID</p>
+                        </div>
+                        <div class="header-id">
+                            <span>WAYBILL ID</span>
+                            <strong>${currentTrackingId}</strong>
+                        </div>
+                    </div>
+
+                    <!-- CARRIER & SERVICE GRID -->
+                    <div class="banner-title">1. Carrier Specification</div>
+                    <div class="grid-2col">
+                        <div class="grid-cell">
+                            <span class="g-label">Carrier Partner</span>
+                            <span class="g-val">${d.deliveryCompanyName || 'Swiftora Terminal'}</span>
+                        </div>
+                        <div class="grid-cell">
+                            <span class="g-label">Station Contact</span>
+                            <span class="g-val">${d.deliveryCompanyPhone || '+1 (800) SWIFTORA'}</span>
+                        </div>
+                        <div class="grid-cell-full">
+                            <span class="g-label">Facility Address</span>
+                            <span class="g-val">${d.deliveryCompanyAddress || 'Global Distribution Station'}</span>
+                        </div>
+                    </div>
+
+                    <!-- PACKAGE SPECIFICATIONS GRID -->
+                    <div class="banner-title">2. Freight & Cargo</div>
+                    <div class="grid-4col">
+                        <div class="grid-cell">
+                            <span class="g-label">Package Name</span>
+                            <span class="g-val">${d.packageName || 'N/A'}</span>
+                        </div>
+                        <div class="grid-cell">
+                            <span class="g-label">Total Weight</span>
+                            <span class="g-val">${d.packageWeight || 'N/A'}</span>
+                        </div>
+                        <div class="grid-cell">
+                            <span class="g-label">Dispatch Date</span>
+                            <span class="g-val">${d.dateOfSent ? new Date(d.dateOfSent).toLocaleDateString() : 'N/A'}</span>
+                        </div>
+                        <div class="grid-cell">
+                            <span class="g-label">Arrival ETA</span>
+                            <span class="g-val">${d.dateToBeReceived ? new Date(d.dateToBeReceived).toLocaleDateString() : 'N/A'}</span>
+                        </div>
+                    </div>
+
+                    <!-- SHIPPER & CONSIGNEE GRID -->
+                    <div class="banner-title">3. Origin Shipper & Destination Receiver</div>
+                    <div class="grid-2col">
+                        <div class="grid-cell">
+                            <span class="g-label">Shipper Full Name</span>
+                            <span class="g-val">${d.senderFullName || 'N/A'}</span>
+                        </div>
+                        <div class="grid-cell">
+                            <span class="g-label">Receiver Full Name</span>
+                            <span class="g-val">${d.receiverFullName || 'N/A'}</span>
+                        </div>
+                        <div class="grid-cell">
+                            <span class="g-label">Shipper Address</span>
+                            <span class="g-val">${d.senderAddress || 'N/A'}</span>
+                        </div>
+                        <div class="grid-cell">
+                            <span class="g-label">Receiver Destination House Address</span>
+                            <span class="g-val">${d.receiverHouseAddress || 'N/A'}</span>
+                        </div>
+                        <div class="grid-cell">
+                            <span class="g-label">Shipper Passport / SSN</span>
+                            <span class="g-val">${d.senderPassportId || 'N/A'} / ${d.senderSSN || 'N/A'}</span>
+                        </div>
+                        <div class="grid-cell">
+                            <span class="g-label">Receiver Contact Phone</span>
+                            <span class="g-val">${d.receiverPhone || 'N/A'}</span>
+                        </div>
+                    </div>
+
+                    <!-- FINANCIAL STATEMENT GRID -->
+                    <div class="banner-title">4. Financial Clearance</div>
+                    <div class="grid-4col">
+                        <div class="grid-cell">
+                            <span class="g-label">Declared Value</span>
+                            <span class="g-val">${d.totalCostOfPackage || '$0.00'}</span>
+                        </div>
+                        <div class="grid-cell">
+                            <span class="g-label">Customs Fee</span>
+                            <span class="g-val">${d.customClearanceFee || '$0.00'}</span>
+                        </div>
+                        <div class="grid-cell">
+                            <span class="g-label">Freight Charge</span>
+                            <span class="g-val">PAID / INCLUDED</span>
+                        </div>
+                        <div class="grid-cell" style="background: #eff6ff;">
+                            <span class="g-label" style="color: #2563eb;">Total Paid Amount</span>
+                            <span class="g-val-lg">${d.totalCostOfPackage || '$0.00'}</span>
+                        </div>
+                    </div>
+
+                    <!-- STAMP & SIGNATURE SECTION -->
+                    <div class="bottom-grid">
+                        <div class="stamp-wrapper">
+                            <div class="bold-stamp">
+                                <div class="stamp-top">SWIFTORA LOGISTICS</div>
+                                <div class="stamp-mid">FULLY VERIFIED & PAID</div>
+                                <div class="stamp-bot">CLEARANCE</div>
+                            </div>
+                        </div>
+
+                        <div class="sig-container">
+                            <div class="sig-font">S. E. Vance Brian</div>
+                            <div class="sig-line">Authorized Dispatch Officer</div>
+                            <div class="sig-sub">Swiftora Freight Operations Command</div>
+                        </div>
+                    </div>
+
+                    <div class="footer-notice">
+                        Verified Digital Receipt &bull; Swiftora Xpress Global Network &bull; Issued: ${new Date().toLocaleString()}
+                    </div>
+                </div>
+            </body>
+            </html>
+        `;
+
+        receiptWindow.document.write(receiptHTML);
+        receiptWindow.document.close();
+    });
+</script>
+</body>
+</html>
+
